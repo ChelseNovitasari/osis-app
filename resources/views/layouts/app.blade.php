@@ -36,7 +36,7 @@
                             </li>
 
                             <li class="nav-item">
-                               <a class="nav-link" href="">Member</a>
+                               <a class="nav-link" href="{{'member'}}">Member</a>
                             </li>
 
                             <li class="nav-item">
