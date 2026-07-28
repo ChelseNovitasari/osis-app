@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->uuid('uuid')->unique();
             $table->foreignId('osis_class_id')->constrained('osis_classes')->onDelete('cascade');
-            $table->foreignId('osis_departemenet_id')->constrained('osis_departements')->onDelete('cascade');
+            $table->foreignId('osis_departement_id')->constrained('osis_departements')->onDelete('cascade');
             $table->string('name');
             $table->string('position');
             $table->string('description')->nullable();

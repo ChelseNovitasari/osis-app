@@ -13,6 +13,7 @@
     <link rel="dns-prefetch" href="//fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">
 
+    <link rel="stylesheet" href="assets-template/plugins/datatables-buttons/css/buttons.bootstrap4.min.css">
     <!-- Scripts -->
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
@@ -40,7 +41,7 @@
                             </li>
 
                             <li class="nav-item">
-                               <a class="nav-link" href="">Event</a>
+                               <a class="nav-link" href="event">Event</a>
                             </li>
 
                             <li class="nav-item">
@@ -92,5 +93,13 @@
             @yield('content')
         </main>
     </div>
+    <script src="https://code.jquery.com/jquery-3.5.1.js"></script>
+     <script src="https://cdn.datatables.net/2.3.8/js/dataTables.js"></script>
+     <script src="https://cdn.datatables.net/2.3.8/js/dataTables.bootstrap5.js"></script>
+
+    <script>
+        new DataTable('#table');
+    </script>
 </body>
+
 </html>

@@ -3,7 +3,7 @@
 @section('content')
 <div class="container">
     <div class="row justify-content-center">
-        <div class="col-md-8">
+        <div class="col-md-12">
             <div class="card">
                 <div class="card-header">Member</div>
 
@@ -14,7 +14,9 @@
                         </div>
                     @endif
 
-                    <table class="table table-bordered">
+                    <a href="{{ url('member/create') }}" class="btn btn-success btn-sm mb-3">Add Member</a>
+
+                    <table class="table table-bordered" id="table">
                         <thead>
                             <tr>
                                 <th scope="col">No</th>
@@ -34,8 +36,9 @@
                                 <td>{{ $member->osisDepartement->name }}</td>
                                 <td>{{ $member->position }}</td>
                                 <td class="text-center">{{ $member->action }}
-                                    <a href="" class="btn btn-primary">Edit</a>
-                                    <form action="" method="POST" style="display: inline;">
+                                    <a href="{{ url('member/'.$member->id); }}" class="btn btn-secondary">Detail</a>
+                                    <a href="{{ url('member/'.$member->id.'/edit')}}" class="btn btn-primary">Edit</a>
+                                    <form action="{{ route('member.destroy', $member->id) }}" method="POST" style="display: inline;">
                                         @csrf
                                         @method('DELETE')
                                         <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure?')">Delete</button>
