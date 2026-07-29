@@ -18,7 +18,7 @@
 
                     <table class="table table-bordered" id="table">
                         <thead>
-                            <tr>
+                            <tr class="text-center">
                                 <th scope="col">No</th>
                                 <th scope="col">Name</th>
                                 <th scope="col">Class</th>
@@ -29,7 +29,7 @@
                         </thead>
                         <tbody>
                            @foreach ($members as $member)
-                            <tr>
+                            <tr class="text-center">
                                 <td>{{ $loop->iteration }}</td>
                                 <td>{{ $member->name }}</td>
                                 <td>{{ $member->osisClass->name }}</td>

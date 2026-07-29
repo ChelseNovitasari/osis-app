@@ -22,7 +22,6 @@
                             <th scope="col" width="5%">No</th>
                             <th scope="col">Event</th>
                             <th scope="col">Departement</th>
-                            <th scope="col">Description</th>
                             <th scope="col">Location</th>
                             <th scope="col">Start Date</th>
                             <th scope="col">End Date</th>
@@ -31,15 +30,14 @@
                         </tr>
                         </thead>
                         <tbody>
-                            @forelse ($events as $event)
-                            <tr>
+                            @foreach ($events as $event)
+                            <tr class="text-center">
                                 <td>{{ $loop->iteration }}</td>
                                 <td><strong>{{ $event->event }}</strong></td>
-                                <td>{{ $event->osisDepartement->name ?? '-' }}</td>
-                                <td>{{ $event->description }}</td>
+                                <td>{{ $event->osisDepartement->name }}</td>
                                 <td>{{ $event->location }}</td>
                                 <td>{{ $event->start_date }}</td>
-                                <td>{{ $event->end_date ?? '-' }}</td>
+                                <td>{{ $event->end_date }}</td>
                                 <td class="text-center">
                                     @if ($event->image)
                                     <img src="{{ asset('storage/events/' . $event->image) }}" alt="Event Image"
@@ -64,11 +62,7 @@
                                     </div>
                                 </td>
                             </tr>
-                            @empty
-                            <tr>
-                                <td colspan="9" class="text-center text-muted py-3">Belum ada data event.</td>
-                            </tr>
-                            @endforelse
+                            @endforeach
                         </tbody>
                     </table>
                 </div>

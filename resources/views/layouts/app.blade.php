@@ -45,7 +45,7 @@
                             </li>
 
                             <li class="nav-item">
-                               <a class="nav-link" href="">Schedulec</a>
+                               <a class="nav-link" href="schedule">Schedule</a>
                             </li>
                         @endauth
                     </ul>

@@ -42,7 +42,7 @@ class EventController extends Controller
         'location'            => 'required|string|max:255',
         'start_date'          => 'required|date',
         'end_date'            => 'nullable|date|after_or_equal:start_date',
-        'image'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        'image'               => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
 
     $validated['uuid'] = (string) Str::uuid();
@@ -97,7 +97,7 @@ class EventController extends Controller
         'location'            => 'required|string|max:255',
         'start_date'          => 'required|date',
         'end_date'            => 'nullable|date|after_or_equal:start_date',
-        'image'              => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+        'image'               => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
     ]);
 
     if ($request->hasFile('image')) {
