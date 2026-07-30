@@ -33,11 +33,11 @@
                     <ul class="navbar-nav me-auto">
                         @auth
                             <li class="nav-item">
-                               <a class="nav-link" href="">Dashboard</a>
+                               <a class="nav-link" href="home">Dashboard</a>
                             </li>
 
                             <li class="nav-item">
-                               <a class="nav-link" href="{{'member'}}">Member</a>
+                               <a class="nav-link" href="member">Member</a>
                             </li>
 
                             <li class="nav-item">
