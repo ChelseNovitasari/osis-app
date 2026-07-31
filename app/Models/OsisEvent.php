@@ -19,6 +19,11 @@ class OsisEvent extends Model
     'image',
 ];
 
+    protected $casts = [
+        'start_date' => 'datetime',
+        'end_date' => 'datetime',
+    ];
+
 public function OsisDepartement()
     {
         return $this->belongsTo(OsisDepartement::class, 'osis_departement_id');
