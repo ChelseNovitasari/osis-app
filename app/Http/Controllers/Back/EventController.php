@@ -87,10 +87,10 @@ class EventController extends Controller
      * Update the specified resource in storage.
      */
     public function update(Request $request, string $id)
-    {
-        $event = OsisEvent::find($id);
+{
+    $event = OsisEvent::findOrFail($id);
 
-         $validated = $request->validate([
+    $validated = $request->validate([
         'event'               => 'required|string|max:255',
         'osis_departement_id' => 'required|exists:osis_departements,id',
         'description'         => 'required|string',
@@ -101,26 +101,24 @@ class EventController extends Controller
     ]);
 
     if ($request->hasFile('image')) {
-            if ($event->image && Storage::disk('public')->exists('events/'. $event->image)) {
-                Storage::disk('public')->delete('events/'. $event->image);
-            }
+        // Hapus gambar lama jika ada
+        if ($event->image && Storage::disk('public')->exists('events/' . $event->image)) {
+            Storage::disk('public')->delete('events/' . $event->image);
+        }
 
-    $validated['uuid'] = (string) Str::uuid();
-
-        if ($request->hasFile('image')) {
+        // Upload gambar baru
         $file = $request->file('image');
-        $fileName = uniqid() . '.'. $file->getClientOriginalExtension();
+        $fileName = uniqid() . '.' . $file->getClientOriginalExtension();
         $file->storeAs('events', $fileName, 'public');
 
         $validated['image'] = $fileName;
-
-        }
-
-        OsisEvent::create($validated);
-
-        return redirect()->route('event.index')->with('status', 'Event successfully updated!.');
     }
-    }
+
+    // Update data pada instance $event
+    $event->update($validated);
+
+    return redirect()->route('event.index')->with('status', 'Event successfully updated!.');
+}
 
     /**
      * Remove the specified resource from storage.

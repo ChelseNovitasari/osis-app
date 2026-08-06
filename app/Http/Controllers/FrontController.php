@@ -17,4 +17,21 @@ class FrontController extends Controller
 
         return view('front.index', compact('todaySchedules', 'todayName', 'upcomingEvents'));
     }
+
+    // Menampilkan SELURUH dokumentasi kegiatan 
+    public function eventsDok()
+    {
+        // Ambil seluruh data event dengan paginasi (misal 9 data per halaman)
+        $events = OsisEvent::latest()->paginate(9);
+
+        return view('front.events-dok', compact('events'));
+    }
+
+    public function showEvent($id)
+    {
+        // Ambil event beserta relasi sekbid/departemen-nya
+        $event = OsisEvent::with('OsisDepartement')->findOrFail($id);
+
+        return view('front.event-detail', compact('event'));
+    }
 }

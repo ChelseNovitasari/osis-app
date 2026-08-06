@@ -27,49 +27,49 @@
                         </div>
                         @endif
 
-                        <table class="table table-bordered">
                         <div class="row">
-
                             <div class="col-12 mb-2">
                                 <label for="event" class="form-label">Event Name</label>
-                                <input type="text" name="event" class="form-control" required>
+                                <input type="text" name="event" class="form-control" value="{{ old('event') }}" required>
                             </div>
 
                             <div class="col-12 mb-2">
                                 <label for="departement_class_id" class="form-label">Departement</label>
-                                    <select name="osis_departement_id" class="form-control">
-                                        <option value="" hidden>-- Select Departement --</option>
-                                        @foreach ($departements as $departement)
-                                        <option value="{{$departement->id}}">{{$departement->name}}</option>
-                                        @endforeach
-                                    </select>
+                                <select name="osis_departement_id" class="form-control">
+                                    <option value="" hidden>-- Select Departement --</option>
+                                    @foreach ($departements as $departement)
+                                    <option value="{{ $departement->id }}" {{ old('osis_departement_id') == $departement->id ? 'selected' : '' }}>
+                                        {{ $departement->name }}
+                                    </option>
+                                    @endforeach
+                                </select>
                             </div>
 
                             <div class="col-6 mb-2">
                                 <label for="start_date" class="form-label">Start Date</label>
-                                <input type="date" name="start_date" class="form-control" required>
+                                <input type="date" name="start_date" class="form-control" value="{{ old('start_date') }}" required>
                             </div>
 
                             <div class="col-6 mb-2">
                                 <label for="end_date" class="form-label">End Date</label>
-                                <input type="date" name="end_date" class="form-control">
+                                <input type="date" name="end_date" class="form-control" value="{{ old('end_date') }}">
                             </div>
 
                             <div class="col-12 mb-2">
                                 <label for="location" class="form-label">Location</label>
-                                <input type="text" name="location" class="form-control" required>
+                                <input type="text" name="location" class="form-control" value="{{ old('location') }}" required>
                             </div>
 
                             <div class="col-12 mb-2">
                                 <label for="description" class="form-label">Description</label>
-                                <textarea name="description" class="form-control" rows="3" required></textarea>
+                                <textarea name="description" class="form-control" rows="3" required>{{ old('description') }}</textarea>
                             </div>
 
                             <div class="col-12 mb-2">
                                 <label for="image" class="form-label">Image / Banner</label>
                                 <input type="file" name="image" id="image" class="form-control" accept="image/*" onchange="previewImage(this)">
 
-                                <img src="" id="img-view" width="120px" class="mt-2 img-thumbnail d-none">
+                                <img src="" id="img-view" width="120px" class="mt-2 img-thumbnail d-none" alt="Preview Image">
                             </div>
                         </div>
 

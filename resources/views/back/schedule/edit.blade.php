@@ -10,6 +10,7 @@
                 <div class="card-body">
                     <form action="{{ route('schedule.update', $schedule->id) }}" method="post">
                         @csrf
+                        @method('PUT')
 
                         @if ($errors->any())
                         <div class="alert alert-danger">
@@ -45,20 +46,20 @@
                                 <div class="col-12 mb-2">
                                     <label for="day" class="form-label">Day</label>
                                     <select name="day" class="form-select @error('day') is-invalid @enderror" required>
-                                        <option value="senin"
-                                            {{ old('day', $schedule->day ?? '') == 'senin' ? 'selected' : '' }}>Senin
+                                        <option value="Monday"
+                                            {{ old('day', $schedule->day ?? '') == 'monday' ? 'selected' : '' }}>Monday
                                         </option>
-                                        <option value="selasa"
-                                            {{ old('day', $schedule->day ?? '') == 'selasa' ? 'selected' : '' }}>Selasa
+                                        <option value="Tuesday"
+                                            {{ old('day', $schedule->day ?? '') == 'tuesday' ? 'selected' : '' }}>Tuesday
                                         </option>
-                                        <option value="rabu"
-                                            {{ old('day', $schedule->day ?? '') == 'rabu' ? 'selected' : '' }}>Rabu
+                                        <option value="Wednesday"
+                                            {{ old('day', $schedule->day ?? '') == 'wednesday' ? 'selected' : '' }}>Wednesday
                                         </option>
-                                        <option value="kamis"
-                                            {{ old('day', $schedule->day ?? '') == 'kamis' ? 'selected' : '' }}>Kamis
+                                        <option value="Thursday"
+                                            {{ old('day', $schedule->day ?? '') == 'thursday' ? 'selected' : '' }}>Thursday
                                         </option>
-                                        <option value="jumat"
-                                            {{ old('day', $schedule->day ?? '') == 'jumat' ? 'selected' : '' }}>Jumat
+                                        <option value="Friday"
+                                            {{ old('day', $schedule->day ?? '') == 'friday' ? 'selected' : '' }}>Friday
                                         </option>
                                     </select>
                                 </div>

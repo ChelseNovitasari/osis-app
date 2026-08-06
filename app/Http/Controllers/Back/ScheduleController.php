@@ -70,8 +70,8 @@ class ScheduleController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        $schedule = OsisSchedule::find($id);
-
+        $schedule = OsisSchedule::findOrFail($id);
+        
         $validated = $request->validate([
             'member_name' => 'required|string|max:255',
             'task_name'   => 'required|string|max:255',
